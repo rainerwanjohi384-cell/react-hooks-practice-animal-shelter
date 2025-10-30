@@ -1,21 +1,28 @@
 import React from "react";
 
-function Filters() {
+function Filters({ filters, onChangeType, onFindPetsClick }) {
   return (
     <div className="ui form">
-      <h3>Animal type</h3>
-      <div className="field">
-        <select name="type" id="type" aria-label="type">
-          <option value="all">All</option>
-          <option value="cat">Cats</option>
-          <option value="dog">Dogs</option>
-          <option value="micropig">Micropigs</option>
-        </select>
-      </div>
+      <h3>Filter pets by type</h3>
 
-      <div className="field">
-        <button className="ui secondary button">Find pets</button>
-      </div>
+      {/* Label must use htmlFor in React */}
+      <label htmlFor="type">Type</label>
+      <select
+        id="type"
+        name="type"
+        className="ui dropdown"
+        value={filters.type}
+        onChange={(e) => onChangeType(e.target.value)}
+      >
+        <option value="all">All</option>
+        <option value="cat">Cats</option>
+        <option value="dog">Dogs</option>
+        <option value="micropig">Micropigs</option>
+      </select>
+
+      <button className="ui primary button" onClick={onFindPetsClick}>
+        Find pets
+      </button>
     </div>
   );
 }
